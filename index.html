@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rendapê - Helbor Collage Bela Vista</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <style>
+        :root {
+            --cor-principal: #7A5CFA;
+            --cor-principal-brilho: #9d84ff;
+            --cor-fundo: #12121c;
+            --cor-card: #1C1C3A;
+            --cor-texto: #E0E0E0;
+            --cor-texto-secundario: #A0A0B0;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cor-fundo);
+            background-image: radial-gradient(circle at 10% 10%, rgba(122, 92, 250, 0.1), transparent 30%),
+                              radial-gradient(circle at 90% 80%, rgba(22, 36, 71, 0.3), transparent 40%);
+            color: var(--cor-texto);
+        }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        .text-accent { color: var(--cor-principal); }
+        .card {
+            background: linear-gradient(145deg, var(--cor-card), #181830);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(var(--cor-principal-brilho), 0.15);
+        }
+        .video-container {
+            position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background: #000; border-radius: 0.75rem;
+        }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        
+        /* Animation styles */
+        .fade-in-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            transition-delay: var(--delay, 0s);
+        }
+        .fade-in-item.is-visible { opacity: 1; transform: translateY(0); }
+        
+        /* Swiper Carousel Styles */
+        .swiper-container {
+            width: 100%;
+            height: 400px; /* Aumenta a altura para melhor visualização */
+            border-radius: 1rem;
+        }
+        .swiper-slide {
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .swiper-slide:hover img {
+            transform: scale(1.05);
+        }
+        .swiper-button-next, .swiper-button-prev {
+            color: white;
+            background-color: rgba(0,0,0,0.3);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            transition: background-color 0.3s ease;
+        }
+        .swiper-button-next:hover, .swiper-button-prev:hover {
+            background-color: var(--cor-principal);
+        }
+        .swiper-button-next::after, .swiper-button-prev::after {
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+        .swiper-pagination-bullet {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .swiper-pagination-bullet-active {
+            background: var(--cor-principal);
+            width: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6">
+
+    <div class="max-w-4xl min-h-screen mx-auto text-center flex flex-col justify-center">
+        <header class="mb-12 flex items-center justify-center space-x-3 sm:space-x-4 fade-in-item is-visible">
+            <img src="https://rendape.com.br/wp-content/uploads/2025/07/RendapeIcon.png" alt="Símbolo Rendapê" class="h-12 sm:h-14">
+            <span class="text-4xl sm:text-5xl font-bold text-[var(--cor-principal)]">Rendapê</span>
+        </header>
+
+        <main class="space-y-6 fade-in-item is-visible" style="--delay: 0.2s;">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">
+                O <span class="text-[var(--cor-principal)]">atalho mais acessível</span> para o seu primeiro apê.
+            </h1>
+            <p class="text-lg md:text-xl text-[var(--cor-texto-secundario)] max-w-3xl mx-auto">
+                Chega de deixar o sonho da casa própria para depois. A Rendapê existe para simplificar esse caminho e <strong>aproximar você da conquista do seu primeiro apartamento.</strong>
+            </p>
+        </main>
+        
+        <footer class="mt-16 animate-bounce fade-in-item is-visible" style="--delay: 0.4s;">
+            <a href="#amanda-section" class="text-gray-400 text-sm">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </footer>
+    </div>
+    
+    <!-- Seção Amanda Dalprá -->
+    <section id="amanda-section" class="max-w-7xl mx-auto my-16 py-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 items-center fade-in-item">
+            <div class="md:col-span-1 flex justify-center">
+                <div class="relative w-64 h-64">
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 transform -rotate-45"></div>
+                    <img class="relative w-full h-full object-cover rounded-full border-4 border-[var(--cor-fundo)]" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUSEhIVFhUXFRYWFRUXFhUXFRUVFhUWFhgVFRcYHSggGBolHRUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGxAQGislHx8tLS0rLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSsrLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIALoBDwMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAACAQMEBQYHAAj/xABEEAABAwEFBQUFBgQFAgcAAAABAAIRAwQFEiExBkFRYXETIoGRsQcyocHwFCNCUnLRM2Lh8SRDgpKic7IVNDVjdLPC/8QAGQEAAwEBAQAAAAAAAAAAAAAAAAIDAQQF/8QAJhEAAgICAgICAgIDAAAAAAAAAAECEQMSITEiQQQTUWEycSNCkf/aAAwDAQACEQMRAD8A5I0pxqaaU60phQwiAQhGgBxidaE01OAoAdajCbBRSgCXRoOIkArUbMbQlhDHleuNjDSE6x8lUXpd5BxsUJNTuMjoScKkjrdktAeJCrL9uZtVpyWP2V2iLSGPK6LZbQHhefOEsUjqjJTRyK12epZakiYlbDZ6/hUABOattobkbVaclzS1WepZam+JXUnHPGn2Rd4nx0dZDwUNR8ZrM7O36KgAJWkewOC4pRcXTOqMk1aKu2X/AE6cyc1lr32wnJmac2puAmXCVgqg7xaTkPejUngF2YMOOSs5suWadEm2W11UkudPJQ+1bvXmtc6o2lSAZMCct5iSdYTN50Qx5bJcRkTp5LsuuEc9XyP1KtPifJAHA6Z/W9RGNBA+viplCi5veAkb2nUdFoo2gcFMfQB7zcioz+Gh4bjzC0yhpCUTkBQAJQoihWACUJRFCVgCISiQlAAlIlSIAmtTrSmQnGphR8FGEy0p0IAcCMJoFGEAPtRSmmlOAoA1N11PuhB3IrPaJ7jtfVUd32zAYOnort1MPEjXcVFqnT9l1K1wQbwsJBxNV5srtGWkMeVAoV57j9fVQbxsJBxsWSipLWRqer2idgs9oDxlmqTaO5G1WnJZfZXaQghjzmug0K4eFwSjLFI6oyU4nGrTSqWSpviVttnb+FRoBKsNpbibVaclzSqypZau+JXT454/sjzif6Nzt1fAo2eG+/UOBnInV3QAE+XFc6u2wVar20aDMVQ5k7mAnN7z9SvX5eptFdpce5Tb8Tm70A/0rqvs+uYUbOHuH3tWKlQ75dmG9GiB5pof4YftjKP3S/SImzewopOFWs4OqDyHRSL62As1UEwWvMnENxPJbejTCcqsEJVKT5ss1BcUfNVrud9GvUov1a4jkRqCBzEKWymWjwhbj2k3X94yu0fyuPTMfP4LD1KsnmNfGdOWq6scto2ceSGsqGapETw1VfUGZadxyPzUqq7vHl8QePwUVpkA7wY8sx8Mk1kwanFMlSTw4iR/RR3hBjQBQokJQYCUhSlIUAChKJIVgAlIlKQoAlNTjU0EQKYUeBTjSmmo2lADwRtKbCIIAdaUYcmglQA8Hqwu28cBg6KrCVDVmp0ayrTFQSNdxQULR+B+vqqi7LwLDDtPRXFooioJGu4qL44ZZO+UV942Ig42ahaHZTaXRjzmFU2e0/gfr6qFeNiIONmRCWUVJayGi3HyidipVw8LM7UXOx7XOOgBPlmqTZTaXRjzmr7bG8g2wV3giSzCP1Pho9VxaShOjp2jKNnG7mpGtaadP89RoPQmT8JX0RYm5ZL5+2QtLKdtpvqGGNLiSBJ90gZDmV2WybaWGP47R+oFvqF1ZottUZ8aSUWa+nKdIkKrsF7U6rQ6m5r2nQtII+Crdpdp22RmJzXOMwGtEkngpp+iji3yHtPd/bUalPeWnDycM2nzhcHq1CHQciDBG/ofGVt7Zt1a6zsLWig3jGOpHSP2WIvum1tUlr3PDxiJcIdidOKR1z8VbEmiOblf0FUqDEOYj680wWw484PqgNSRPAg+GhTwZJy5j4f3VjloF7t/P15IK4CdrwQAPo5+iaDe79csvVaD6GChKNwQFaICkKJAUAIkKUpCsAEpClKQoAkBE1CEoWmDzU41NNKMLTB0FGCmQUQKAHgUQKZDkYKAHZRApoFLKADKsrrvIsOF2noqsFeJWNJqmanTNZWszaucwdxCnWSytIhzs1jaN4PYIBThvir+b4KMscurLrJFc0S77s4pPxMMFRdor/dUsrKR1xgnmG/1IUSvanPPeKq70OgT6cK+0Jvy69krZK2djaO0P4abzpMZaqwr1a1t7Ss2nLWODSGMD3gOmHEZSJAHim/Z2AbcwHTC8f8AH+67LddwUGuL2sEkyfoKU5qMujqwwcod8WUfszsNamIqU8DXAGIjPpxgDdvHNWV/WR9euKYyaM3H5LVWamA8ADIBOWqxie0HiueXPJ1RepzK37Gh1OpiLhWJBpuDS+m2CCQ5v4iQCJIyyHGcTX2LtbQ4hpc1oJk5E8YaSvoPsgVAvKmA0wFT7JJE3ijOXJ83MMA8Ru5bx5qZYpgkZwJ8lY7X3YGVnPZkHSSOBUi57smzOecjBMdMj8Dpy6rpg9lZyZIaS1ZQ1HHEJ8d3L9k/Rp5OaRqfr1R2xh7TBGYAHwz8clKstMDFOeRPnhj1TE/RT1WxrrA9EyVJvD+I/gHEDoDCjFaTEKEpUhWAIkKVCUAIUhSoSgCQEQWmt9ip0iAYzTguVlVhLddxCn9y7KfU+jMNToQuplri06gwrOzXM97cQ0VXJLsmot9FciCs2XK4/iUSrZC1+FYpJ9A4NDS8r9uzbsIeSYQi4hE4il+2P5G+uRSYkuJS6Ngmp2auK+zYYASTmteSK7BY5PozmJLjV3WuVgbMqHdV2dq8t4I+yNWH1yuivLkOJaa0bPMYYO9RrZs8Q3ExKs0Wa8UkUUqLeTcmu3TCn2ajLsJ1mFN2musU7O1wH4/kQmlNJpfkyMW1ZSbO2s0bQyruaZd+mId8DK79dFsBaDyXz7YqeRPFpHmQul7AXqX0QwmXMOA9B7p8o8iuf5Ef9jt+HOrg/Zs7ftH9nrNDhDakAOOkg5gncdFY2rabAXMfQLmx3X03NcXGMgWzl9TCoL/vOyNYGV+9P4BExvOarLo2ou+z9yztLpiZMHpv0UVZ2/U59I2FK8HtaMQ3CesZqVSrh4nUKkr7QsqsAZZ6xeSAMLJb1L8gBGeanXc2ATBHJYI469rk5d7RCKVoOEAgQYyOR1VVd17lwc0nLEIGUd6RlxHe+Csdv34q1Q6kNPwH9VhbDUwvHUfArrw/xOD5D8zRXi2K50gkBvm4H4fBP0HBsk8QNeBx7/0lVl6WtuNoG5o84HzLlGNpJIHOfPL9/NVZFDNU7z4ppwV/edANpg8vNUB4JYysWUaYCQq4ui78YJKg3lZuzfG5Cmm6BxdWREhSpCmFBKEpSkQBqNrhL29Fb7Fhzab8eQ3So16PaKtPEp99Eso4qQ3ZwuNu4KP5OpKpOX4MlejwazyOK211VP8AB4oE4VzwukyV0TZ4j7Jn+VVzqooTDzJmUp3tUnQKO+0l1QHmPVXTatKD7vwVBXcMeWk5KkKfonK17Oi3pXcLJLdcI3cliqd518+HRbR9YCyyfy/JZt9upFhghc+J98ey+X1z6INyVybS0881rNsKlQUm4OPBY253f4hsfmW82ktTG0gXck2bicRcX8JGGfaq4b3pjorLYp57Z3RM2+8abmw3PJe2MMVvBUlzB8Cx4muSz2xqVQ9mAnwVxdbibOO196M0F5VWdswO8JRbQB3ZE0tYXLdxUToSpuRhqzh9oy/OrnbNx+zN4doI+Jn0WbozjE64s/NXe19TEKVKYA7zj4R4nJdU15ROeD8ZGdYQ2lMfm9VYbO3t9mqhx9x2EP5fzeEDwJVfbyMLWjLlwH7qPVEh3IH4Yf6p2rVMxNxdo7La2UnAVhQZUJGZwBziN2eqj2a+HB33NhcBoSKcZeMLLezjaxrC2y1z3f8ALcdP0H5eXBdTbfVFuhC45JwdM9bD8hyh4lnYK2KmCW4SRmDEjlyWe2kvynZGOMjEZgfM8kxfu2tGkwhhBduAXH7/AL2qWh5c8+CIpyZGcteWE68u2q1KlQyHS0eIM+eSgmytaZxSMz1Ay+JUXd0KNru6frIR+67EqR58nbtnn1i5xJzkzO+SZ8uSJnvfWij0xKsbPQdiBjQrWZEtbwdNAa5R55ZfFUkF74G8q4tL5pEcM1HuWzy4ujIaJL1TNkrkTxU7EAgck1fFnxMxRnqhvS3NnDOik2C1iqzDvCjyvIpw/EyyEqVeFnwPIUUrpTtWc7VAlIlKRaYajatvuEKds3eoe3sqhz0z3hZm1W91SAdyj03lpkGCo/VcNWV+ypWi8v26sDi5hyO5ae5Gj7JhnPCVial6PcIdnzTtnvioxuEaIlCUo0bGcVKyVSuVxd7w1Q2+xBhAnemm31UG4Im061ch0QPgm8vYnjVI2dsLTZIn8K58RC0As1YtwYxCrbXdNRgxRI4hLiqNqx8typ10euMDtmEnIFbjaKgyrSAnguc06haZCmG9q2mJbkxuUk16MhkSTT9l1Quam0EkyUVwFlO0HPcqF95VdMSjMrOBkHNbpJp2zN4pqka3bKs1xYWnMZqVcV/tezA/3gI6rGvqVH6yUgpPGeEhL9K11Y32vbZF1fNKmKmJuWe5U952rHUzJjLThwTdaq7eTkq6s8kplGjNiXaawJkaAR/RLZ3BjC528OA6n+xUMGYapF5GGsbwAJ6mU4q/IxdTorU/1tHmY+a3F53c9plrnRGklYKyuh7Twc0/ELt/2MVKbTG4KGf0dfxOmcyqCNVFZZTUdAGa3Fu2dDjk1SbDcbaQmM4Uoyo6J477MFartLWsIGZmRx4qPb7KGQAZBBPMTClX5bz2wFM91pdBGhzOXqFWWyqXHEuqN1ycOTW3QFDIjqrjtQAPrgqRjlNszzEHcJHFMJFlmxshw4tJHMATHwSWS3tY0jSFbWayudSDmDFOeEZukcG6nIn4LJ2ppxOBBBEZOycIGhB0PJLrsuTZy1fAFpqYnE8U/dtr7N0qIUiZpNUSTadk287WKhkKAV4pChKlQN27EKRKUK0wdCIIAiC0wMJQhCVAFncdh7aoBuGq0l72llnaBGe4KPsJTBLjvVTtTVJtDp3Lnfnk1fSOheOO17B/8bqTMBW9lvxr6ZDhBWTRsKo8cWTWSSHbRGIxpKsNn7B21UA6fNVZWx2dspp0g+Mz3kZZaxNxx2kRtqLi7Foe0deizIXTjUFronLcQubWyzmm9zCNCkwZG1T7Q2aCTtdM2Gy1mY6liKmXVc9S1VjTo0yWg5vIIpt6viJ5DNN+zyg2oW03uhpdLs88IzMddPFbjaLbqlZB2NnYzE0QGmQGjcMLZJPLLqkUbk2+il+KSMvttsfZ7JZsbnl9Ukad1sCcgNTJgefBclrxiJ4k+q1O0V/2m1vx2h2EfhboANwa3U6n91nuxBOQPLj1Vo/onJDVFkd4pLU6RPH+qW1OjupqsdBwTE3+D1nbiexo3uA8yF3/AGfpE0BIzbkRzGS5J7Oro+0WoEiW0xi5Yjk35+S7tdtnDARzz671DK7dHd8WFRcvyVxs8nRYv2h3z2LDTZq6Wjmd56D4kgcVvr5trKTHPJDQPxHQcT4CT4LgW0d6m1VnVcwwDDTB3NBynmZLj1S442ymbJpH9sq2v3TmDI6p41QRn4jgeIUNOkzr57/Peuo82yRY4BkqdZ2CJ5fHM/JVLHEbwre4aDqtVtNpAxEDcRmQM+SxjxN1sRYnvc17hkc5PXMjiScvPguh3ps7Z7YzDXpB8DJ+YqN6PGY6TCz13irZ5FF1ntAGbpBpVCANA7NuQyAyWxuW8GV2EtxMLThfTcML2n+YcCMxGRBBzWx4DJycs2h9kdZkvsdTtBr2VSG1OjX+67xw9Vzi22OpReadWm6m9urXAhw8Du5r6swjgs/tdstZ7fTwVmw9oPZ1W+/TPzbxacvHNNRI+aykKk3hY30atSjUEPpvcx3CWmJHI6g8CFGSgCUiUoUAOBEgBShaASIIUoQBpdjLYGVC0717bGwltTtAJa7fwWeo1S0hw1C1djvxlVmCpE753qE4uM90Wi046sycqwuqyF5JjID4q2fYqEzAQ17aymIHkFryXwkKoVyyHTsGKu2mOp6La222soUoJAygLK7P3m1tQvfEn4Be2svJtZzcJyCnKLlJJ9FIyUYtrs0Ozt908XZ4hms9tnVHbnAN2fmRnwzBVLYq+B7X8Clvi2Y3vM5E4upIAHlB8031aztB9m0aZJuu/alKQ15YCI7pIOZz0OYyCbe8ujCXAcA7Mk8AMgqQFWd34jpkBv39AqqKE3fQ72IHM798eO8o8OFpdoTkPrlr4Dim9ThGQzM8BvcfAJm2Vi8wB3RkOP8Ac/sEG9IhTJLj4LzWFxgBWbroqBge5sAnCwb3u4AcBvPgtxspsSQBUqtzOgPPiN/olnkUUUxfHlN/om+zG7XU2OIEFxEu4ROXMroT3hrYO4fUqNZLKKbQ1ogAKg2xvwWek6TmRAG8k6Dx9AVyW2/7PUqMVXpGI9o+0RrP7Bh7o1j8R8PKFirYMOFnKXfqzyVtddMvqPrPPeBDWtO97umgDZ8xoqa0ZuOc5nPiJ1XZCOqo8nNPeVjCfYEyQpNnGLJORRHjNdW9ldxscztSJcTrwAP7iVzevYnNgwureyO14WupvyjE8c25SBzBGnMrF2Mk6ZvxSpRhgRp1OsfPyUG8XijXpPaM3zSdzbhdUbPHCWmOGN3FOm04q2BubmgueRo0uz89w5KucTabQMP8KiS3FufV0dhO/CJbP8zhuTmI1VnqyEtRBZxARPTCHB/a9Y+zvAvAgVaVN/UiaZ/7B5rEFdQ9t9LvWV/Ksw8cuzI9XLl5SPsAShRFCVgBJQhRBABBKhCILQFCVCiCADxnifNIhSoAVKEK9KADUa0jNSApl53cW2WhWwu+9fVAO4tZhAy64/JYzUVVFo358t3irSnX7sNH1ugKPY7vJzP9uqluY1uQMnfHDmfw+vqsspGI2xh03SMR/MZyaOQPmV0jYzYOWi1WruNiWt0IbGs/hy3666akPZdsr2z/ALVWb92w/dN3Ex70cAtttpTr2gMslBj8NQxVqNacLKY1aSBEu0jhKVulY8VclEzFxWEW60uteCLPT+7srIIGFv445nPyG5bhlmR3ddwo0202sIa0QMipZbC5Wm3bO7dJVErbWcIyXLLwoG1PrV35tY8U6QOnec4VKv8ApawgdJ3rd3vePa1fs1F01IxVCIPYs0xO/mMgNbqTnoCoN33WHWCz1BOKkxrKzN5LRDiRvIMkcnHfCpih7JZsnGv/AE5/etj7Bz3gQ0swgcHw0OHI4ZWRbSnLeuo33dxfjJzY/U7sYaC17eRAcFgRQDXQd2LzH9ldM5pRKl1PlwCOhTzE6bzwU6mzESToMz1gIXuYHYQZxf8AEyY+SYl0SqtR7KcPEwRB5Hj4KdcW0pow1pycRiB3EaOB3HTrCpbXaC5oE7viq5pjwKVjbUzvlzh2EUMfdqd59Ye86cyydx/m4aZ5rS0KbWAMYA1rRAAyAA0AWC2Jt7XUMBcCQAWj64QtjY65ORTw6Mydlux6ccclFpuKdlUJHMvbYB2FCfe7Z0dCwz8Q1ciK7X7YbB2li7XfRqNd/peezI83NPguKFJLs0EpEqRKB5EEIShABBKEKIIAJeBSBKgApXkMpUAKlQpQgCTZaDnwGiXOcGtHFzjAXQfaNY6dGx2Wz9o0vpOaA0bwGODncSJJz3lZzZO76j6naMdTY2jD6lWvf3dNyjkf5iCSB/Lmj2ntdmcMNJ1Sq/Hiq2qp71UgEYWD8LM+A0GuqVMqo0UdOq5/cbAaNXaAf1V9srdAtFUU6Ymm1wxuOjjmY6ZfHnKzDqhdk0YW7h8yu5ez+520bHRIHeeA9x3nFnmtqzbo11gszaFFrAIAH9z1Uuy0sLc9SSTyJ3eAgeCbfm9rNwGI+Gg8/Qp97kxJlZbrZV7YU6YIaBifUJAa3TWczlJjlnEhRNqby7KzVLRr3YptOmeQJ6mM+EKbXsptIgkilv41AN3JvqoO21k7Sx1QNGBtSBvFJzahbHRpWDp9FZsBcradlbUmX2hrK1R+/G4AgdBIy68VZ9h2VUkCGu99vXU/P/cmNgas2csP+XUeB+lxLmjycFc3rha3Gd2o4g5H4IXRrflRkr/aylTqsMRBczkNfg4HzC4lbqhNR0ExJI5gyZ9F0LbC8sTcVQwzNjWj/MgmD+gEDrmuf1Gg97j9fMBKnyPJcDDqpDeZlRaDjiDjnhIJ8N3jCm22lEDfHr9FM0bOTkN+vLr9cUxKhykxroxZAuOfASf3HkktFnAbPFmLyOQ8pU8WYEta0bz5THxMnwTV/Uezdg4Ma3/iCfklsfXgu/ZvV+8OJ2Fo1ymTuA8guvWa1Od7lPCPzO1PQLD+zzZh1Ngr1REwWtORiBnC3TTxcPDNUihJMnUnHeZUgFQ6LuqksKcmUe3NDHYLUP8A2Xn/AGjEP+1fOxX0xfTA6hVbxpVB5sIXzMNEkjRCvLyRKAq8vLyACSoQlQAQSoQlQAS8kSoA8nKZjNNoqnuHqsZqJVmtTnDs8RbTnEW7sURIG92UCUNaXEt3gTHADjxKisMHLgfRSLn/AIlL/rUwemILKH2NY+4exuvtXDvvtDMXFoYHjD6+a7NYaYZSptGga0DoAB8lzvav/wBKq/8AynetRdBofwKP6W+gToH0WtGp95U/SweHeQ2p85cRHmY+aQDvO/Q31cmHn0KBS07UDIeAUeoAZa7R0+IOoQUve80Z3dR6hBhmNh29m+0Uj+AtH+0vpg+LWNKlbU29opVMRim2Gv41HkjDRb1MT5cYi3J/523dW+iodsXHsrGJ/wAtz/8AXBOL9U5yl6RWrdnML+vY2iq579JhoHutAyy46eOqh0XAidw46eKrhu6D0U+0fwm9f/yxLQbWPW0tID573D8oAABjzKhttWEZafPiorjqkOnkmFciysdpiM+9Pyifl4lam57F9rvBpObWATwLo+O4eCxIXTPZUO/W6t9ClS8htvGjoFnogBuvujUp3BnonXju/wClNWfRXRJj9NPAptv18Ea0UjXrUilUPCm8+TSV8yjQL6O2mP8AhbR/0Kv/ANbl84jRLMEeSJUiQ0//2Q==" alt="Foto de Amanda Dalprá" >
+                </div>
+            </div>
+
+            <div class="md:col-span-2 space-y-6 fade-in-item" style="--delay: 0.2s;">
+                <div class="flex items-center space-x-3">
+                     <img src="https://rendape.com.br/wp-content/uploads/2025/07/RendapeIcon.png" alt="Símbolo Rendapê" class="h-10">
+                     <h2 class="text-3xl font-bold text-white">Rendapê com <span class="text-accent">Amanda Dalprá</span></h2>
+                </div>
+
+                <div class="space-y-4 text-lg text-[var(--cor-texto-secundario)]">
+                    <p>Amanda Dalprá, Head de Investimentos, especialista em patrimônio, liberdade financeira e estratégias de alavancagem imobiliária.</p>
+                    <p>Ao longo de sua trajetória, já conduziu famílias e investidores de mais de 40 países, somando mais de R$ 200 milhões alavancados em projetos sólidos e rentáveis.</p>
+                    <p>Ao lado da RENDAPÊ, lidera uma metodologia que une técnica, estratégia e humanidade, transformando investimento em legado.</p>
+                </div>
+
+                <blockquote class="border-l-4 border-[var(--cor-principal)] pl-6 py-2 mt-8">
+                    <p class="text-xl italic text-white">“Sou a ponte entre o patrimônio que você construiu e o futuro que você merece viver.”</p>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção do Imóvel -->
+    <section id="property-section" class="max-w-7xl mx-auto mt-16 space-y-12">
+        
+        <div class="text-center space-y-4 fade-in-item">
+             <h1 class="text-4xl md:text-6xl font-extrabold text-white">Helbor Collage <span class="text-accent">Bela Vista</span></h1>
+             <div class="flex items-center justify-center flex-wrap gap-x-6 gap-y-2 text-[var(--cor-texto-secundario)]">
+                <span><i class="fas fa-signal text-accent mr-2"></i>Status: Lançamento</span>
+                <span><i class="fas fa-calendar-alt text-accent mr-2"></i>Entrega: 03/2029</span>
+                <span><i class="fas fa-ruler-combined text-accent mr-2"></i>A partir de 26m²</span>
+             </div>
+        </div>
+
+        <div class="fade-in-item">
+             <div class="swiper-container my-swiper">
+                <div class="swiper-wrapper" id="carousel-wrapper">
+                    <!-- Imagens serão injetadas pelo JS -->
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+             </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+            <div class="lg:col-span-3 space-y-8">
+                <div class="card space-y-4 fade-in-item">
+                     <h2 class="text-3xl font-bold text-white mb-4">O Empreendimento</h2>
+                    <p class="text-lg leading-relaxed">O Helbor Collage Bela Vista é um empreendimento urbano, moderno e sustentável, projetado para atender o público contemporâneo e o investidor que busca alta liquidez e rentabilidade em locações de curta duração (short stay).</p>
+                    <p class="text-lg leading-relaxed text-[var(--cor-texto-secundario)]">Com arquitetura assinada pela Marchi Arquitetura, paisagismo de Benedito Abbud e interiores de Silvia Aguiar, o Collage combina arte, mobilidade e eficiência energética no coração de São Paulo.</p>
+                </div>
+            </div>
+            <div class="lg:col-span-2 space-y-8">
+                <div class="card text-center fade-in-item" style="--delay: 0.1s;">
+                    <h2 class="text-3xl font-bold text-white mb-2">Projeção de Rendimento</h2>
+                    <p class="text-5xl font-extrabold text-accent">R$ 7.040,00</p>
+                    <p class="text-sm text-[var(--cor-texto-secundario)]">Faturamento bruto mensal</p>
+                    <div class="mt-4 pt-4 border-t border-white/10 text-left">
+                        <p><span class="font-bold">Diária média:</span> R$ 320,00</p>
+                        <p class="text-xs text-[var(--cor-texto-secundario)] mt-1">Considerando taxa de ocupação de 75%.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fade-in-item">
+            <h2 class="text-3xl font-bold text-white mb-6 text-center">Geradores de Demanda</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+                <div class="space-y-3 p-4 rounded-lg transition-colors hover:bg-white/5"><i class="fas fa-map-marker-alt text-accent text-4xl"></i><p>Localização Estratégica</p></div>
+                <div class="space-y-3 p-4 rounded-lg transition-colors hover:bg-white/5"><i class="fas fa-briefcase text-accent text-4xl"></i><p>Polo Financeiro</p></div>
+                <div class="space-y-3 p-4 rounded-lg transition-colors hover:bg-white/5"><i class="fas fa-hospital text-accent text-4xl"></i><p>Saúde & Educação</p></div>
+                <div class="space-y-3 p-4 rounded-lg transition-colors hover:bg-white/5"><i class="fas fa-building text-accent text-4xl"></i><p>Coworkings</p></div>
+                <div class="space-y-3 p-4 rounded-lg transition-colors hover:bg-white/5"><i class="fas fa-utensils text-accent text-4xl"></i><p>Gastronomia</p></div>
+                <div class="space-y-3 p-4 rounded-lg transition-colors hover:bg-white/5"><i class="fas fa-car text-accent text-4xl"></i><p>Alta Mobilidade</p></div>
+            </div>
+        </div>
+
+         <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+            <div class="lg:col-span-3 space-y-8">
+                <div class="card fade-in-item">
+                    <h2 class="text-3xl font-bold text-white mb-4">Fluxo de Pagamento</h2>
+                    <ul class="space-y-3 text-lg text-[var(--cor-texto)]">
+                        <li><span class="font-semibold">Mensais:</span> 42x de R$ 3.531,00</li>
+                        <li><span class="font-semibold">Anuais:</span> 2x de R$ 5.000,00</li>
+                        <li><span class="font-semibold">Parcela Única:</span> R$ 35.961,00</li>
+                        <li><span class="font-semibold">Financiamento:</span> R$ 244.001,00</li>
+                    </ul>
+                    <button data-action="show-detailed-flow" class="mt-6 w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-4 px-8 rounded-full hover:opacity-90 transition-opacity transform hover:scale-105">
+                        Ver Detalhamento Mês a Mês
+                    </button>
+                </div>
+            </div>
+            <div class="lg:col-span-2 space-y-8">
+                 <div class="card fade-in-item" style="--delay: 0.2s;">
+                     <h2 class="text-3xl font-bold text-white mb-4">Ficha Técnica</h2>
+                     <ul class="space-y-2">
+                        <li><span class="font-bold">Endereço:</span> Av. Brigadeiro Luís Antônio, 502 - Bela Vista, São Paulo - SP, 01318-000, Brasil</li>
+                        <li><span class="font-bold">Tipologia:</span> Studios</li>
+                        <li><span class="font-bold">Incorporadora:</span> Helbor</li>
+                     </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card fade-in-item">
+            <h2 class="text-3xl font-bold text-white mb-4 text-center">Planta</h2>
+            <img src="https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/plantas/planta_studio_26m_helbor_collage.jpg" alt="Planta do Studio 26m²" class="w-full max-w-sm mx-auto object-contain rounded-lg border-2 border-gray-700 cursor-pointer" data-action="open-lightbox-single" data-src="https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/plantas/planta_studio_26m_helbor_collage.jpg">
+        </div>
+
+        <div class="card fade-in-item">
+            <h2 class="text-3xl font-bold text-white mb-4">Localização</h2>
+            <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden border-2 border-gray-700">
+                <iframe class="w-full h-full" style="border:0;" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=Av.%20Brigadeiro%20Lu%C3%ADs%20Ant%C3%B4nio%2C%20502%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2001318-000%2C%20Brasil&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+        </div>
+            
+        <div class="card fade-in-item">
+            <h2 class="text-3xl font-bold text-white mb-4">Vídeo</h2>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/QiXKz3Sbz5w" title="Vídeo do YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="card text-center fade-in-item">
+             <h2 class="text-3xl font-bold text-white mb-4">Conheça mais detalhes</h2>
+             <a href="https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/paper/Book_Helbor_Collage.pdf" target="_blank" class="inline-block bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-4 px-8 rounded-full hover:opacity-90 transition-opacity transform hover:scale-105">
+                Acessar o Book do Imóvel
+             </a>
+        </div>
+
+        <div class="card fade-in-item">
+            <h2 class="text-3xl font-bold text-white mb-6 text-center">Documentos Necessários</h2>
+            <div class="max-w-3xl mx-auto text-left text-[var(--cor-texto-secundario)] space-y-6">
+                <ul class="list-disc list-inside space-y-2">
+                    <li>CPF e Identidade</li>
+                    <li>Profissão, e-mail e telefone</li>
+                    <li>Comprovante de Residência</li>
+                    <li>Comprovante de Estado Civil</li>
+                    <li class="font-semibold text-white">Comprovante de Renda, conforme o caso:
+                        <ul class="list-disc list-inside pl-6 mt-2 space-y-1 text-[var(--cor-texto-secundario)]">
+                            <li><span class="font-semibold text-white/80">Renda Formal:</span> 03 últimos contracheques ou Declaração e Recibo do IR</li>
+                            <li><span class="font-semibold text-white/80">Renda Informal:</span> Declaração e Recibo do IR juntamente com Extrato Bancário dos últimos 06 meses ou somente o Extrato Bancário dos últimos 06 meses</li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="border-t border-white/10 pt-4">
+                    <p class="font-semibold text-white">Se casado(a), enviar também os documentos do cônjuge:</p>
+                    <ul class="list-disc list-inside pl-6 mt-2 space-y-1">
+                        <li>CPF e Identidade</li>
+                        <li>Comprovante de Renda</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center p-4 z-50 hidden">
+        <button id="close-lightbox-btn" class="absolute top-4 right-6 text-white text-5xl font-bold z-10">&times;</button>
+        <button id="prev-lightbox-btn" class="absolute left-4 text-white text-4xl font-bold p-4">&#10094;</button>
+        <img id="lightbox-image" src="" alt="Imagem ampliada" class="max-w-[90vw] max-h-[90vh] object-contain">
+        <button id="next-lightbox-btn" class="absolute right-4 text-white text-4xl font-bold p-4">&#10095;</button>
+    </div>
+
+     <!-- Modal de Fluxo Detalhado -->
+    <div id="detailed-flow-modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center p-4 z-50 hidden">
+        <div class="card w-full max-w-2xl max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center mb-4 pb-4 border-b border-white/10">
+                <h2 class="text-2xl font-bold text-white">Fluxo de Pagamento Detalhado</h2>
+                <button id="close-modal-btn" class="text-gray-400 hover:text-white text-4xl leading-none">&times;</button>
+            </div>
+            <div id="modal-content" class="overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+        const images = [
+            "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/01persp_collage_bela_vista_fachada.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/02persp_collage_bela_vista_acesso_residencial.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/02persp_collage_bela_vista_embasamento.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/03persp_collage_bela_vista_hall.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/03persp_collage_bela_vista_piscina.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/04persp_collage_bela_vista_lounge_apoio_jogos.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/05persp_collage_bela_vista_lounge.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/06persp_collage_bela_vista_praca_apoio_lounge_festas.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/07persp_collage_bela_vista_sala_de_jogos.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/08persp_collage_bela_vista_brinquedoteca.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/09persp_collage_bela_vista_coworking.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/10persp_collage_bela_vista_delivery.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/11persp_collage_bela_vista_fitness.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/12persp_collage_bela_vista_lavanderia.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/13persp_collage_bela_vista_lounge_externo_com_lareira.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/14persp_collage_bela_vista_lounge_gourmet.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/15persp_collage_bela_vista_bicicletario.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/persp_collage_bela_vista_1dormitorio.jpg", "https://corretoron.com.br/admin/images/_PRODUTOS/SaoPaulo/HelborCollage/galeria/fotos/persp_collage_bela_vista_studio.jpg"
+        ];
+        
+        // --- Carousel Logic ---
+        const swiperWrapper = document.getElementById('carousel-wrapper');
+        images.forEach((src, index) => {
+            const slide = document.createElement('div');
+            slide.className = 'swiper-slide';
+            const img = document.createElement('img');
+            img.src = src;
+            img.className = 'w-full h-full object-cover cursor-pointer';
+            img.dataset.action = 'open-lightbox';
+            img.dataset.index = index;
+            slide.appendChild(img);
+            swiperWrapper.appendChild(slide);
+        });
+
+        const swiper = new Swiper('.my-swiper', {
+            loop: true,
+            slidesPerView: 1,
+            spaceBetween: 20,
+            autoplay: {
+                delay: 4000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            breakpoints: {
+                640: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+            }
+        });
+
+        // --- Animation on Scroll ---
+        const animatedItems = document.querySelectorAll('.fade-in-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        animatedItems.forEach((item, index) => {
+            item.style.setProperty('--delay', `${index * 0.1}s`);
+            observer.observe(item)
+        });
+
+        // --- Lightbox & Modal Logic ---
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const closeLightboxBtn = document.getElementById('close-lightbox-btn');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const prevLightboxBtn = document.getElementById('prev-lightbox-btn');
+        const nextLightboxBtn = document.getElementById('next-lightbox-btn');
+        const detailedFlowModal = document.getElementById('detailed-flow-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        let currentLightboxIndex = 0;
+        let lightboxImageUrls = [];
+
+        function showLightboxImage(index) {
+            if (index < 0 || index >= lightboxImageUrls.length) return;
+            currentLightboxIndex = index;
+            lightboxImage.src = lightboxImageUrls[index];
+            prevLightboxBtn.style.display = index === 0 ? 'none' : 'block';
+            nextLightboxBtn.style.display = index === lightboxImageUrls.length - 1 ? 'none' : 'block';
+        }
+
+        function openLightbox(startIndex, urls) {
+            if (!urls || urls.length === 0) return;
+            lightboxImageUrls = urls;
+            showLightboxImage(startIndex);
+            lightboxModal.classList.remove('hidden');
+        }
+
+        function closeLightbox() { lightboxModal.classList.add('hidden'); }
+        function closeDetailedFlow() { detailedFlowModal.classList.add('hidden'); }
+
+        function renderDetailedFlow() { /* ... (mesma lógica anterior) ... */ }
+        
+        // --- Event Listeners ---
+        document.addEventListener('click', (e) => {
+            const target = e.target.closest('[data-action]');
+            if (!target) return;
+            const action = target.dataset.action;
+            if (action === 'open-lightbox') openLightbox(parseInt(target.dataset.index, 10), images);
+            if (action === 'open-lightbox-single') openLightbox(0, [target.dataset.src]);
+            if (action === 'show-detailed-flow') renderDetailedFlow();
+        });
+
+        closeLightboxBtn.addEventListener('click', closeLightbox);
+        prevLightboxBtn.addEventListener('click', () => showLightboxImage(currentLightboxIndex - 1));
+        nextLightboxBtn.addEventListener('click', () => showLightboxImage(currentLightboxIndex + 1));
+        lightboxModal.addEventListener('click', (e) => { if(e.target === lightboxModal) closeLightbox(); });
+        
+        closeModalBtn.addEventListener('click', closeDetailedFlow);
+        detailedFlowModal.addEventListener('click', (e) => { if(e.target === detailedFlowModal) closeDetailedFlow(); });
+
+        // (A função renderDetailedFlow foi omitida aqui por ser idêntica à versão anterior)
+        function formatCurrency(value) { return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value); }
+        function renderDetailedFlow() { const payments = []; for (let i = 0; i < 42; i++) { const paymentDate = new Date(2025, 9 + i, 1); payments.push({ date: paymentDate, amount: 3531, description: `Mensal (${i + 1}/42)` }); } payments.push({ date: new Date(2026, 5, 25), amount: 5000, description: 'Parcela Anual (1/2)' }); payments.push({ date: new Date(2027, 6, 25), amount: 5000, description: 'Parcela Anual (2/2)' }); const lastPaymentDate = payments.reduce((max, p) => p.date > max ? p.date : max, new Date(0)); payments.push({ date: new Date(lastPaymentDate.getFullYear(), lastPaymentDate.getMonth() + 2, 1), amount: 35961, description: 'Única Final' }); payments.push({ date: new Date(lastPaymentDate.getFullYear(), lastPaymentDate.getMonth() + 3, 1), amount: 244001, description: 'Financiamento Final' }); const paymentsByMonth = {}; payments.forEach(p => { const monthKey = `${p.date.getFullYear()}-${String(p.date.getMonth() + 1).padStart(2, '0')}`; if (!paymentsByMonth[monthKey]) { paymentsByMonth[monthKey] = { total: 0, descriptions: [] }; } paymentsByMonth[monthKey].total += p.amount; paymentsByMonth[monthKey].descriptions.push(p.description); }); const sortedMonths = Object.keys(paymentsByMonth).sort(); const tableRows = sortedMonths.map(monthKey => { const data = paymentsByMonth[monthKey]; const [year, month] = monthKey.split('-'); const monthName = new Date(year, month - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }); return `<tr class="border-b border-white/10"><td class="p-3 capitalize">${monthName}</td><td class="p-3 text-accent font-bold">${formatCurrency(data.total)}</td><td class="p-3 text-sm text-[var(--cor-texto-secundario)]">${data.descriptions.join(', ')}</td></tr>`; }).join(''); document.getElementById('modal-content').innerHTML = `<table class="w-full text-left"><thead><tr class="border-b border-white/20"><th class="p-3 text-sm font-bold uppercase text-[var(--cor-texto-secundario)]">Mês/Ano</th><th class="p-3 text-sm font-bold uppercase text-[var(--cor-texto-secundario)]">Valor a Pagar</th><th class="p-3 text-sm font-bold uppercase text-[var(--cor-texto-secundario)]">Descrição</th></tr></thead><tbody>${tableRows}</tbody></table>`; detailedFlowModal.classList.remove('hidden'); }
+    </script>
+</body>
+</html>
+
